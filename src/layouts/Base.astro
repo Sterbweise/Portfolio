@@ -6,9 +6,11 @@ interface Props {
   title: string;
   description: string;
   type?: "website" | "article";
+  /** Play the arrival (components/Intro.astro) on this page. */
+  intro?: boolean;
 }
 
-const { title, description, type = "website" } = Astro.props;
+const { title, description, type = "website", intro = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -28,6 +30,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <Font cssVariable="--font-mono" preload />
     <script is:inline>document.documentElement.classList.add("js");</script>
+    {intro && (
+      <script is:inline>
+        // Before the first paint: hide the page until Intro.astro has cleared the name to type it.
+        // Not with reduced motion, and once per session unless the address has ?intro.
+        (function () {
+          var d = document.documentElement;
+          try {
+            var force = /[?&]intro\b/.test(location.search);
+            var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (force || (!calm && sessionStorage.getItem("kc-intro") !== "done")) {
+              d.classList.add("intro-wait");
+              // if the intro script never runs, show the page anyway
+              setTimeout(function () { d.classList.remove("intro-wait"); }, 3000);
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

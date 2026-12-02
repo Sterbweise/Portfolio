@@ -1,0 +1,46 @@
+---
+// The cat in the contact section: printed asleep at build time, so it is there
+// without script; utils/kitty-life.ts wakes it (by itself, or on a click),
+// sits it up to look at us, lets it idle and lie back down (by itself, or on a
+// click). With reduced motion it only sleeps, still.
+import { frame, type View } from "../utils/kitty";
+
+// the part of the drawing's grid the cat uses, lying or sitting, z's and all
+const VIEW: View = { col: 9, row: 5, cols: 53, rows: 27 };
+---
+
+<pre
+  class="cat"
+  aria-hidden="true"
+  data-view={JSON.stringify(VIEW)}
+  style={`--cols:${VIEW.cols};--rows:${VIEW.rows}`}
+  set:html={frame({ lie: 1, time: 0.4, eye: 0, zzz: true }, VIEW)}
+></pre>
+
+<script>
+  import { live } from "../utils/kitty-life";
+
+  const el = document.querySelector<HTMLElement>("pre.cat");
+  if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) live(el, JSON.parse(el.dataset.view!));
+</script>
+
+<style>
+  .cat {
+    width: calc(var(--cols) * 1ch);
+    height: calc(var(--rows) * 1.11em);
+    margin: 0;
+    font: 400 6px/1.11 var(--font);
+    letter-spacing: 0;
+    white-space: pre;
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cat :global(.k0) { color: color-mix(in oklab, var(--link) 30%, var(--bg)); }
+  .cat :global(.k1) { color: color-mix(in oklab, var(--link) 55%, var(--bg)); }
+  .cat :global(.k2) { color: color-mix(in oklab, var(--link) 82%, var(--bg)); font-weight: 600; }
+  .cat :global(.k3) { color: var(--link); font-weight: 600; }
+  .cat :global(.ke) { color: var(--fg); font-weight: 600; }
+  .cat :global(.kz) { color: var(--fg); font-weight: 600; }
+  .cat :global(.kw) { color: var(--muted); }
+</style>

@@ -75,7 +75,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
   margin-left: 0.2em;
   vertical-align: -0.15em;
   background: var(--link);
-  animation: blink 1s steps(1) 0.4s 6;
+  animation: blink 1s steps(1) infinite; /* always, through the arrival too */
 }
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -194,6 +194,9 @@ footer { animation-delay: 380ms; }
   .page { padding-top: 3rem; }
   .rows li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0.3rem; }
   .when { font-size: 0.8125rem; }
+  /* too narrow to sit beside the list: the cat lies under it, to the right */
+  .with-cat { grid-template-columns: minmax(0, 1fr); }
+  .with-cat > .cat { grid-column: 1; grid-row: auto; justify-self: end; margin-top: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -201,6 +204,10 @@ footer { animation-delay: 380ms; }
   .cursor, .intro, section, footer { animation: none; }
   a { transition: none; }
 }
+
+/* ---- the arrival (components/Intro.astro) ---- */
+/* hidden for the moment before Intro.astro clears the name to type it */
+.intro-wait .page { visibility: hidden; }
 
 /* ---- skip link: hidden until focused ---- */
 .skip { position: absolute; left: 1rem; top: -3rem; padding: 0.25rem 0.5rem; background: var(--fg); color: var(--bg); }

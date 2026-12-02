@@ -1,0 +1,47 @@
+---
+// The arrival: the name types itself out beside its blinking cursor; the rest
+// of the page is there as it is. (The cat, Kitty.astro, sleeps in the contact
+// section.)
+//
+// The arrival runs only when Base's inline script marked the page
+// `intro-wait`: scripting on, no reduced motion, once per session (or with
+// ?intro). Escape finishes it at once.
+---
+
+<script>
+  const root = document.documentElement;
+  const KEY = "kc-intro";
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  if (root.classList.contains("intro-wait")) arrive();
+
+  function arrive() {
+    const h1 = document.querySelector("h1");
+    const nameNode = h1?.firstChild instanceof Text ? h1.firstChild : null;
+    const name = nameNode?.data ?? "";
+    if (nameNode) nameNode.data = "";
+    root.classList.remove("intro-wait");
+
+    let over = false;
+    function settle() {
+      if (over) return;
+      over = true;
+      if (nameNode) nameNode.data = name;
+      document.removeEventListener("keydown", onKey);
+      try { sessionStorage.setItem(KEY, "done"); } catch {}
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") settle();
+    }
+    document.addEventListener("keydown", onKey);
+
+    (async () => {
+      await wait(350);
+      for (let i = 1; i <= name.length && !over; i++) {
+        if (nameNode) nameNode.data = name.slice(0, i);
+        await wait(name[i - 1] === " " ? 160 : 60 + Math.random() * 70);
+      }
+      settle();
+    })();
+  }
+</script>

@@ -2,7 +2,8 @@
 import { getCollection } from "astro:content";
 import { getTopics } from "../utils/topics";
 import Base from "../layouts/Base.astro";
-import Cat from "../components/Cat.astro";
+import Kitty from "../components/Kitty.astro";
+import Intro from "../components/Intro.astro";
 import { heroData } from "../data/about";
 import { experienceData } from "../data/experience";
 import { educationData } from "../data/education";
@@ -67,10 +68,10 @@ const contacts = [
 const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {});
 const sections = ["work", "education", "projects", "awards", "contact"];
 const latest = (await getTopics()).slice(0, 5);
-const built = new Date();
 ---
 
 <Base
+  intro
   title="Killian Chandeze"
   description="Killian Chandeze, software engineer in C# and .NET, based in Sydney. Work, education, projects, awards and contact."
 >
@@ -153,14 +154,13 @@ const built = new Date();
             <li><span class="when">{c.key}</span><a href={c.href} {...external(c.href)}>{c.value}</a></li>
           ))}
         </ul>
-        <Cat />
+        <Kitty />
       </section>
     </main>
 
     <footer>
       <span>kchndz.dev</span>
-      <a href="https://github.com/Sterbweise/Portfolio" target="_blank" rel="noopener">source</a>
-      <span>updated <time datetime={built.toISOString().slice(0, 10)}>{built.toISOString().slice(0, 10)}</time></span>
     </footer>
   </div>
+  <Intro />
 </Base>
