@@ -18,7 +18,6 @@ export const siteConfig: SiteConfig = {
   social: {
     github: "https://github.com/Sterbweise",
     linkedin: "https://www.linkedin.com/in/killian-chandeze",
-    telegram: "https://t.me/SG991",
     codingame:
       "https://www.codingame.com/profile/b2ad07e79ce1bd6e95eb7f54a7cc4b8b8661204",
     leetcode: "https://leetcode.com/u/sterbweise/",
@@ -53,19 +52,13 @@ export const sectionNavigation: NavItem[] = [
  * Contact information
  */
 export const contactInfo: ContactInfo = {
-  location: "Federal Territory of Kuala Lumpur, Malaysia",
+  location: "Sydney, Australia",
   social: [
     {
       platform: "Email",
       url: "mailto:contact@kchndz.dev",
       label: "contact@kchndz.dev",
       icon: "fa-solid fa-envelope",
-    },
-    {
-      platform: "Telegram",
-      url: "https://t.me/SG991",
-      label: "telegram/SG991",
-      icon: "fa-brands fa-telegram",
     },
     {
       platform: "LinkedIn",
@@ -87,7 +80,7 @@ export const contactInfo: ContactInfo = {
  */
 export const languages: LanguageEntry[] = [
   { name: "French", level: "C2 - Native", code: "fr" },
-  { name: "English", level: "C1 - Proficient", code: "en" }
+  { name: "English", level: "C1 - Fluent", code: "en" }
 ];
 
 /**
@@ -109,12 +102,6 @@ export const footerSocialLinks = [
     href: siteConfig.social.github!,
     label: "GitHub",
     icon: "fa-brands fa-github",
-    external: true,
-  },
-  {
-    href: siteConfig.social.telegram!,
-    label: "Telegram",
-    icon: "fa-brands fa-telegram",
     external: true,
   },
   {

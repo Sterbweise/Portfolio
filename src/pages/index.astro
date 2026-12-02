@@ -1,79 +1,166 @@
 ---
-// src/pages/index.astro
-// Main portfolio page - clean composition of section components
+import { getCollection } from "astro:content";
+import { getTopics } from "../utils/topics";
+import Base from "../layouts/Base.astro";
+import Cat from "../components/Cat.astro";
+import { heroData } from "../data/about";
+import { experienceData } from "../data/experience";
+import { educationData } from "../data/education";
+import { achievementsData } from "../data/achievements";
+import { contactInfo } from "../data/site";
 
-import BaseLayout from "../layouts/BaseLayout.astro";
-import SideNav from "../components/layout/SideNav.astro";
-import Hero from "../components/sections/Hero.astro";
-import About from "../components/sections/About.astro";
-import Skills from "../components/sections/Skills.astro";
-import Experience from "../components/sections/Experience.astro";
-import Education from "../components/sections/Education.astro";
-import Projects from "../components/sections/Projects.astro";
-import Achievements from "../components/sections/Achievements.astro";
-import Contact from "../components/sections/Contact.astro";
+/** "Sep 2024" -> "2024", "Present" -> "now" */
+const year = (date: string) => (/present/i.test(date) ? "now" : (date.match(/\d{4}/)?.[0] ?? date));
 
-import { siteConfig } from "../data/site";
+/** "2023" + "2024" -> "2023-2024", "2018" + "2018" -> "2018" */
+function span(start: string, end: string) {
+  const a = year(start);
+  const b = year(end);
+  return a === b ? a : `${a}-${b}`;
+}
 
-// Page metadata
-const pageTitle = siteConfig.title;
-const pageDescription = siteConfig.description;
-const canonicalUrl = siteConfig.url;
+/** "10th Place" -> "10th place", "372nd Place / 2,864" -> "372nd of 2,864", "Top 5" -> "top 5", "Top 0.07%" -> "top 0.07%" */
+function placing(badges: string[]) {
+  const top = badges.find((b) => /^top\s*[\d.,]+%?$/i.test(b.trim()));
+  if (top) return top.trim().toLowerCase();
+  const badge = badges.find((b) => /\d+(st|nd|rd|th)\b/i.test(b)) ?? "";
+  const place = badge.match(/\d+(st|nd|rd|th)/i)?.[0];
+  const of = badge.match(/\/\s*([\d,]+)/)?.[1];
+  if (!place) return "";
+  return of ? `${place} of ${of}` : `${place} place`;
+}
+
+/** A link is real unless it is a bare code host ("https://gitlab.com"): a project's own site counts. */
+const CODE_HOSTS = ["github.com", "gitlab.com", "bitbucket.org"];
+function realLink(href: string) {
+  try {
+    const url = new URL(href);
+    return url.pathname.length > 1 || !CODE_HOSTS.includes(url.hostname.replace(/^www\./, ""));
+  } catch {
+    return false;
+  }
+}
+
+const projects = (await getCollection("projects"))
+  // newest first; within a year, the order of the files (1-..., 2-...)
+  .sort((a, b) => b.data.publishDate.slice(0, 4).localeCompare(a.data.publishDate.slice(0, 4)) || a.id.localeCompare(b.id, undefined, { numeric: true }))
+  .map((p) => ({
+    id: p.id,
+    title: p.data.title.split(" - ")[0],
+    year: p.data.publishDate.slice(0, 4),
+    stack: p.data.tags.slice(0, 3).join(", ").toLowerCase(),
+    href: p.data.visibility === "public" && realLink(p.data.link) ? p.data.link : undefined,
+  }));
+
+/** The last path part of a profile URL: the handle people search for. */
+const handle = (url: string) => url.replace(/\/$/, "").split("/").pop() ?? url;
+const contacts = [
+  ...contactInfo.social.map((s) => ({
+    key: s.platform.toLowerCase(),
+    value: s.url.startsWith("mailto:") ? s.label : handle(s.url),
+    href: s.url,
+  })),
+  // the public key, served as a file; the row shows its long key ID
+  { key: "pgp", value: "DE82 B397 953E 6B47", href: "/pgp.asc" },
+];
+
+const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {});
+const sections = ["work", "education", "projects", "awards", "contact"];
+const latest = (await getTopics()).slice(0, 5);
+const built = new Date();
 ---
 
-<BaseLayout
-  title={pageTitle}
-  description={pageDescription}
-  canonical={canonicalUrl}
+<Base
+  title="Killian Chandeze"
+  description="Killian Chandeze, software engineer in C# and .NET, based in Sydney. Work, education, projects, awards and contact."
 >
-  <!-- Side Navigation for desktop - section links -->
-  <SideNav position="right" />
+  <div class="page">
+    <header class="intro">
+      <h1>{heroData.name.toLowerCase()}<span class="cursor" aria-hidden="true"></span></h1>
+      <p>Software Engineer</p>
+      <p class="muted">3+ years building C# / .NET backends, REST and gRPC APIs, VPN and network protocols, AI-integrated systems and real-time data pipelines, across IT, supply chain and fintech.</p>
+      <nav aria-label="Topics">
+        {sections.map((t) => <a href={`#${t}`}>{t}</a>)}
+        <a href="/topics">topics</a>
+      </nav>
+    </header>
 
-  <!-- Main Content -->
-  <div class="content-column">
-    <!-- Hero Section -->
-    <Hero />
+    <main id="main">
+      <section id="work" aria-labelledby="work-h">
+        <h2 id="work-h">work</h2>
+        <ul class="rows">
+          {experienceData.map((e) => (
+            <li><span class="when">{span(e.startDate, e.endDate)}</span><span>{e.title}, <span class="muted">{e.company}</span></span></li>
+          ))}
+        </ul>
+      </section>
 
-    <!-- About Section -->
-    <About />
+      <section id="education" aria-labelledby="education-h">
+        <h2 id="education-h">education</h2>
+        <ul class="rows">
+          {educationData.map((e) => (
+            <li><span class="when">{span(e.startDate, e.endDate)}</span><span>{e.degree}<span class="muted below">{e.institution}</span></span></li>
+          ))}
+        </ul>
+      </section>
 
-    <!-- Skills Section -->
-    <Skills />
+      <section id="projects" aria-labelledby="projects-h">
+        <h2 id="projects-h">projects</h2>
+        <ul class="rows">
+          {projects.map((p) => (
+            <li>
+              <span class="when">{p.year}</span>
+              <span>
+                {p.href ? <a href={p.href} {...external(p.href)}>{p.title}</a> : p.title}
+                <span class="muted"> {p.href ? p.stack : "private"}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-    <!-- Experience Section (shows 3 by default with Load More) -->
-    <Experience initialCount={3} />
+      <section id="awards" aria-labelledby="awards-h">
+        <h2 id="awards-h">awards</h2>
+        <ul class="rows">
+          {achievementsData.map((a) => (
+            <li>
+              <span class="when">{a.date}</span>
+              <span>
+                {a.url ? <a href={a.url} {...external(a.url)}>{a.title}</a> : a.title}
+                <span class="muted">, {placing(a.badges)}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-    <!-- Education Section -->
-    <Education />
+      {latest.length > 0 && (
+        <section id="topics" aria-labelledby="topics-h">
+          <h2 id="topics-h">topics</h2>
+          <ul class="rows">
+            {latest.map((t) => (
+              <li><time class="when" datetime={t.data.date}>{t.data.date.slice(0, 7)}</time><a href={`/topics/${t.id}`}>{t.data.title}</a></li>
+            ))}
+          </ul>
+          <p class="more"><a href="/topics">all topics</a></p>
+        </section>
+      )}
 
-    <!-- Projects Section -->
-    <Projects />
+      <section id="contact" class="with-cat" aria-labelledby="contact-h">
+        <h2 id="contact-h">contact</h2>
+        <ul class="rows">
+          {contacts.map((c) => (
+            <li><span class="when">{c.key}</span><a href={c.href} {...external(c.href)}>{c.value}</a></li>
+          ))}
+        </ul>
+        <Cat />
+      </section>
+    </main>
 
-    <!-- Achievements Section -->
-    <Achievements />
-
-    <!-- Contact & Languages Section -->
-    <Contact />
+    <footer>
+      <span>kchndz.dev</span>
+      <a href="https://github.com/Sterbweise/Portfolio" target="_blank" rel="noopener">source</a>
+      <span>updated <time datetime={built.toISOString().slice(0, 10)}>{built.toISOString().slice(0, 10)}</time></span>
+    </footer>
   </div>
-</BaseLayout>
-
-<style>
-  /* Page-specific styles */
-  .content-column {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  /* Ensure smooth scrolling for anchor links */
-  :global(html) {
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px; /* Account for sticky header */
-  }
-
-  /* Adjust content margin when side nav is visible */
-  @media (min-width: 1201px) {
-    .content-column {
-      /* No adjustment needed - side nav is fixed position */
-    }
-  }
-</style>
+</Base>

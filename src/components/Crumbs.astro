@@ -1,0 +1,15 @@
+---
+// The path at the top of a sub-page: killian chandeze / topics / this-post
+interface Props {
+  here: string;
+  parent?: string;
+}
+const { here, parent } = Astro.props;
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">killian chandeze</a>
+  {parent && <><span class="muted" aria-hidden="true">/</span><a href={`/${parent}`}>{parent}</a></>}
+  <span class="muted" aria-hidden="true">/</span>
+  <span class="muted" aria-current="page">{here}</span>
+</nav>

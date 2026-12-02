@@ -105,6 +105,7 @@ export interface EducationEntry {
     scale: string;
     label?: string;
   };
+  status?: string; // Shown when there is no GPA, e.g. "passed"
   description: string[];
   skills: string[];
 }

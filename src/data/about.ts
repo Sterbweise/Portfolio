@@ -11,9 +11,9 @@ export const heroData: HeroData = {
   greeting: "Hi, I'm",
   name: "Killian Chandeze",
   title: "Hi, I'm Killian Chandeze",
-  subtitle: "Software Engineer C#/.NET",
+  subtitle: "Software Engineer",
   description:
-    "3+ years building robust, scalable, and data-driven solutions in IT, supply chain, and finance. Skilled in RESTful APIs, SQL/NoSQL, cloud-native applications, and performance optimization.",
+    "3+ years building scalable C#/.NET backends, RESTful APIs, and data-driven solutions across IT, supply chain, and fintech.",
   quote: "Form follows function.",
   cta: {
     primary: {
@@ -34,7 +34,7 @@ export const heroData: HeroData = {
  */
 export const aboutData: AboutData = {
   introduction: [
-    "Hi, I'm Killian, a Software Engineer from France, currently based in Malaysia. My goal is to build collaborative and impactful solutions that address real-world and future challenges.",
+    "Hi, I'm Killian, a Software Engineer, currently based in Sydney, Australia.",
     "I specialize in .NET technologies and work across the full stack, though I have a strong preference for backend development. That's where I find the real art and enjoyment of programming. I also have a data analyst background from my studies, and I enjoy combining both skill sets in projects.",
   ],
   highlights: [
@@ -63,7 +63,7 @@ export const aboutData: AboutData = {
  * Professional summary for meta descriptions
  */
 export const professionalSummary =
-  "Software Engineer with 3+ years of experience building scalable backend systems, RESTful APIs, and cloud-native applications. Specialized in C#/.NET, Python, and data-driven solutions.";
+  "Software Engineer with 3+ years building scalable C#/.NET backends, RESTful APIs, and data-driven solutions across IT, supply chain, and fintech.";
 
 /**
  * Short bio for social/footer

@@ -1,39 +1,26 @@
-import { defineConfig } from "astro/config";
-import mdx from "@astrojs/mdx";
+import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import mdx from "@astrojs/mdx";
+import astroVirtualIds from "./astro-virtual-ids.mjs";
 
-// https://astro.build/config
+// https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: "https://kchndz.dev",
-  outDir: "./dist",
-  build: {
-    format: "file", // Generate clean URLs without .html extensions
-    inlineStylesheets: "auto", // Inline small stylesheets for better performance
-  },
-  // Static generation (SSG)
   output: "static",
-  integrations: [
-    mdx(),
-    sitemap({
-      changefreq: "weekly",
-      priority: 0.7,
-      lastmod: new Date(),
-    }),
-  ],
-  prefetch: true, // Enable built-in prefetching
-  compressHTML: true, // Minify HTML output
-  vite: {
-    build: {
-      // Optimize chunk splitting
-      cssCodeSplit: true,
-      rollupOptions: {
-        output: {
-          // Better caching with content hashes
-          assetFileNames: "_astro/[name].[hash][extname]",
-          chunkFileNames: "_astro/[name].[hash].js",
-          entryFileNames: "_astro/[name].[hash].js",
-        },
-      },
+  // astroVirtualIds: lets Vite find astro:* modules on an NTFS drive (see the file).
+  integrations: [astroVirtualIds(), mdx(), sitemap()],
+  // code in topics: one theme per colour scheme, switched in page.css
+  markdown: { shikiConfig: { themes: { light: "github-light", dark: "github-dark-dimmed" } } },
+  prefetch: true,
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "IBM Plex Mono",
+      cssVariable: "--font-mono",
+      weights: [400, 600],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["ui-monospace", "monospace"],
     },
-  },
+  ],
 });

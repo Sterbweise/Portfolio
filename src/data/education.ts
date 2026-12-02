@@ -10,11 +10,12 @@ import type { EducationEntry } from "../types";
 export const educationData: EducationEntry[] = [
   {
     id: "columbia-specialization-2025",
-    degree: "Specialization, Financial Engineering and Risk Management",
+    degree: "Certificate, Financial Engineering and Risk Management",
     institution: "Columbia University",
-    location: "Remote",
+    location: "Online",
     startDate: "Mar 2025",
-    endDate: "Present",
+    endDate: "2025",
+    status: "passed",
     description: [
       "Studying advanced quantitative methods for financial engineering, derivatives pricing, and risk management.",
       "Learning stochastic calculus and mathematical modeling for option pricing and portfolio optimization.",
@@ -39,6 +40,7 @@ export const educationData: EducationEntry[] = [
     location: "Lorient, France",
     startDate: "Sep 2022",
     endDate: "Feb 2023",
+    status: "passed",
     description: [
       "Mastered OOP principles (encapsulation, inheritance, polymorphism) to build scalable and maintainable .NET solutions.",
       "Developed strong problem-solving and algorithm design skills, optimizing code performance by 30-40%.",
@@ -60,7 +62,7 @@ export const educationData: EducationEntry[] = [
   {
     id: "uca-bsc-2022",
     degree: "B.Sc. Business Analytics and Statistics",
-    institution: "University Clermont Auvergne",
+    institution: "Clermont Auvergne University",
     location: "Aurillac, France",
     startDate: "Sep 2020",
     endDate: "Jun 2022",
@@ -90,8 +92,8 @@ export const educationData: EducationEntry[] = [
   },
   {
     id: "camille-claudel-shs-2020",
-    degree: "S.H.S. Computer Networking & Communication Systems",
-    institution: "Lycée Camille Claudel",
+    degree: "Diploma, Computer Networking and Communication Systems",
+    institution: "Camille Claudel",
     location: "Clermont-Ferrand, France",
     startDate: "Sep 2017",
     endDate: "Jun 2020",

@@ -9,25 +9,10 @@ import type { AchievementEntry } from "../types";
  */
 export const achievementsData: AchievementEntry[] = [
   {
-    id: "hackathon-cursor-anthropic-2025",
-    title: "Hackathon - Cursor x Anthropic",
-    organization: "Cursor x Anthropic",
-    location: "Kuala Lumpur, Malaysia",
-    badges: ["Team", "Largest Event SEA", "Bonus: Free Credits"],
-    description:
-      "Built a financial dashboard to centralize transactions for Malaysian users.",
-    highlights: [
-      "Designed app for managing financial transactions with TypeScript and Next.js",
-      "Streamlined data aggregation from multiple financial sources for better user insights",
-      "Ensured user-friendly analytics and reporting tailored for Malaysian users",
-    ],
-    skills: ["Web Application", "Data Aggregation", "TypeScript", "Next.js"],
-    url: "https://devpost.com/software/myduit-personal-finance-aggregation-platform",
-  },
-  {
     id: "hackathon-baidu-ernie-ai-2025",
     title: "Baidu ERNIE AI Developer Challenge",
-    organization: "Baidu x Novita AI",
+    date: "2025",
+    organization: "Baidu x Novita",
     location: "Online",
     badges: ["Winner: 3rd Place", "Solo", "Prize: $300"],
     description:
@@ -41,11 +26,41 @@ export const achievementsData: AchievementEntry[] = [
     url: "https://devpost.com/software/finsight-y213il",
   },
   {
-    id: "Codingame-spring-challenge-2025",
-    title: "CodinGame – Spring Challenge 2025",
+    id: "hackathon-cursor-anthropic-2025",
+    title: "Cursor x Anthropic Hackathon Malaysia",
+    date: "2025",
+    organization: "Cursor x Anthropic",
+    location: "Kuala Lumpur, Malaysia",
+    badges: ["Top 5", "Team", "Largest Event SEA", "Bonus: Free Credits"],
+    description:
+      "Built a financial dashboard to centralize transactions for Malaysian users.",
+    highlights: [
+      "Designed app for managing financial transactions with TypeScript and Next.js",
+      "Streamlined data aggregation from multiple financial sources for better user insights",
+      "Ensured user-friendly analytics and reporting tailored for Malaysian users",
+    ],
+    skills: ["Web Application", "Data Aggregation", "TypeScript", "Next.js"],
+    url: "https://devpost.com/software/myduit-personal-finance-aggregation-platform",
+  },
+  {
+    id: "codingame-global-ranking",
+    title: "CodinGame global ranking",
+    date: "2025",
     organization: "CodinGame",
     location: "Online",
-    badges: ["Rank: 372 / 2,864", "Solo"],
+    badges: ["Top 0.07%", "Solo"],
+    description: "Ranked in the top 0.07% of CodinGame players worldwide.",
+    highlights: [],
+    skills: ["Algorithms", "AI Agent", "Rust"],
+    url: "https://www.codingame.com/profile/b2ad07e79ce1bd6e95eb7f54a7cc4b8b8661204",
+  },
+  {
+    id: "Codingame-spring-challenge-2025",
+    title: "CodinGame – Spring Challenge 2025",
+    date: "2025",
+    organization: "CodinGame",
+    location: "Online",
+    badges: ["372nd Place / 2,864", "Solo"],
     description:
       "Developed an autonomous AI agent in Rust to compete in a real-time multiplayer strategy game.",
     highlights: [
@@ -59,9 +74,10 @@ export const achievementsData: AchievementEntry[] = [
   {
     id: "hackathon-microsoft-ai-learning-2024",
     title: "Hackathon - Microsoft AI Learning",
+    date: "2024",
     organization: "Microsoft",
     location: "Global (Remote)",
-    badges: ["Rank: 16", "Team", "Prize: AI Courses"],
+    badges: ["16th Place", "Team", "Prize: AI Courses"],
     description:
       "Built a cloud-native backend in C#/.NET using Azure Cosmos DB.",
     highlights: [
@@ -76,26 +92,6 @@ export const achievementsData: AchievementEntry[] = [
       "DB Design",
     ],
     url: "https://azurecosmosdb.devpost.com/",
-  },
-  {
-    id: "csgo-local-tournament-2019",
-    title: "CS:GO UCA Gaming Tournament",
-    organization: "UCA",
-    location: "Clermont-Ferrand, France",
-    badges: ["Winner: 3rd Place", "Team", "Prize: Knife Skin"],
-    description:
-      "Participated in a local CS:GO tournament as part of a competitive team.",
-    highlights: [
-      "Collaborated in a 5-player team under tournament pressure and tight deadlines",
-      "Demonstrated strategic thinking, communication, and quick decision-making",
-      "Managed stress and adapted rapidly to changing game situations during competition",
-    ],
-    skills: [
-      "Team Collaboration",
-      "Strategic Thinking",
-      "Communication",
-      "Quick Decision-Making",
-    ],
   },
 ];
 

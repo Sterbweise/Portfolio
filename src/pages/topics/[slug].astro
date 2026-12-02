@@ -1,0 +1,52 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { getTopics, readTime, type Topic } from "../../utils/topics";
+
+export async function getStaticPaths() {
+  const topics = await getTopics();
+  return topics.map((topic, i) => ({
+    params: { slug: topic.id },
+    props: { topic, newer: topics[i - 1], older: topics[i + 1] },
+  }));
+}
+
+interface Props {
+  topic: Topic;
+  newer?: Topic;
+  older?: Topic;
+}
+
+const { topic, newer, older } = Astro.props;
+const { Content } = await render(topic);
+const tags = topic.data.tags.map((t) => t.toLowerCase()).join(", ");
+---
+
+<Base title={`${topic.data.title}, Killian Chandeze`} description={topic.data.excerpt} type="article">
+  <div class="page wide">
+    <Crumbs here={topic.id} parent="topics" />
+
+    <main id="main">
+      <article>
+        <header class="intro post-head">
+          <h1>{topic.data.title}</h1>
+          <p class="muted">
+            <time datetime={topic.data.date}>{topic.data.date}</time>, {readTime(topic)}{tags && <>, {tags}</>}
+          </p>
+        </header>
+
+        <div class="prose">
+          <Content />
+        </div>
+      </article>
+
+      {(newer || older) && (
+        <nav class="pager" aria-label="More topics">
+          {older && <span><span class="muted">older </span><a href={`/topics/${older.id}`}>{older.data.title}</a></span>}
+          {newer && <span><span class="muted">newer </span><a href={`/topics/${newer.id}`}>{newer.data.title}</a></span>}
+        </nav>
+      )}
+    </main>
+  </div>
+</Base>
